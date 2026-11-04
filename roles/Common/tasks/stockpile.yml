@@ -30,7 +30,7 @@
     dest: "/stockpile/Rubeus/Rubeus.exe"
     mode: "0644"
     force: true               # overwrite if changed upstream
-    use_proxy: false          # flip to true if you need a proxy
+    use_proxy: true           # this VM reaches the internet only via ekstern-proxy.mnemonic.no
     validate_certs: true      # set false only if your CA chain blocks TLS
   tags:
     - stockpile

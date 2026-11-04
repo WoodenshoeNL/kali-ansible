@@ -3,6 +3,14 @@
   gather_facts: yes
   become: true
 
+  # This VM reaches the internet only via the corporate proxy; set the vars
+  # here so they survive become (sudo strips them from the task env).
+  environment:
+    http_proxy: http://ekstern-proxy.mnemonic.no:8080
+    https_proxy: http://ekstern-proxy.mnemonic.no:8080
+    ftp_proxy: http://ekstern-proxy.mnemonic.no:8080
+    no_proxy: ".mnemonic.no,mnemonic.no,localhost,127.0.0.1,::1"
+
   roles:
     - Common
     - Web
