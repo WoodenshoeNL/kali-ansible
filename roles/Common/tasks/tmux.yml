@@ -24,11 +24,13 @@
     - core
 
 - name: Ensure .tmux dirs
-  become_user: "{{ login_user }}"
   file:
     path: "{{ item }}"
     state: directory
+    owner: "{{ login_user }}"
+    group: "{{ login_user }}"
     mode: "0755"
+    recurse: yes
   loop:
     - "{{ login_home }}/.tmux"
     - "{{ login_home }}/.tmux/plugins"
@@ -106,6 +108,21 @@
     - .bashrc
     - .zshrc
   become_user: "{{ login_user }}"
+  tags:
+    - tmux
+    - common
+    - core
+
+# Repairs ownership of files a pre-become_user run left root-owned in login_home.
+- name: Tmux - Repair ownership of deployed tmux files
+  file:
+    path: "{{ login_home }}/{{ item }}"
+    owner: "{{ login_user }}"
+    group: "{{ login_user }}"
+  loop:
+    - .tmux.conf
+    - Tmux_README_First_RUN.txt
+    - Tmux_cheat-sheet.txt
   tags:
     - tmux
     - common
