@@ -30,10 +30,24 @@
     owner: "{{ login_user }}"
     group: "{{ login_user }}"
     mode: "0755"
-    recurse: yes
   loop:
     - "{{ login_home }}/.tmux"
     - "{{ login_home }}/.tmux/plugins"
+  tags:
+    - tmux
+    - common
+    - core
+
+# Ownership repair only: recursion here must NOT carry mode, it would
+# chmod every file inside the plugin git checkouts (git then sees a mode
+# diff on every tracked file and refuses to update with force=no).
+- name: Repair ownership of the .tmux tree
+  file:
+    path: "{{ login_home }}/.tmux"
+    state: directory
+    owner: "{{ login_user }}"
+    group: "{{ login_user }}"
+    recurse: yes
   tags:
     - tmux
     - common
@@ -46,6 +60,7 @@
     dest: "{{ login_home }}/.tmux/plugins/tpm"
     depth: 1
     update: yes
+    force: yes
   tags:
     - tmux
     - common
@@ -58,6 +73,7 @@
     dest: "{{ login_home }}/.tmux/plugins/{{ item.split('/')[-1] }}"
     depth: 1
     update: yes
+    force: yes
   loop:
     - tmux-plugins/tmux-logging
     - tmux-plugins/tmux-yank
