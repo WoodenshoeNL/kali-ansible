@@ -35,6 +35,7 @@
 
 - name: Common - Download Microsoft GPG key
   ansible.builtin.get_url:
+    timeout: 180
     url: https://packages.microsoft.com/keys/microsoft.asc
     dest: /tmp/microsoft-common.asc
     mode: '0644'

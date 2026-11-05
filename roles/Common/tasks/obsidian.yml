@@ -42,6 +42,7 @@
 
 - name: obsidian - Download deb package
   ansible.builtin.get_url:
+    timeout: 180
     url: "https://github.com/obsidianmd/obsidian-releases/releases/download/v{{ obsidian_version }}/obsidian_{{ obsidian_version }}_amd64.deb"
     dest: "/tmp/obsidian_{{ obsidian_version }}_amd64.deb"
     mode: '0644'

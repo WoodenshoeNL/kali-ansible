@@ -8,6 +8,7 @@
 
 - name: rusthound-ce - Download latest Linux x86_64 release (checksum verified)
   ansible.builtin.get_url:
+    timeout: 180
     url: https://github.com/g0h4n/RustHound-CE/releases/latest/download/rusthound-ce-Linux-gnu-x86_64.tar.gz
     checksum: "sha256:https://github.com/g0h4n/RustHound-CE/releases/latest/download/rusthound-ce-Linux-gnu-x86_64.tar.gz.sha256"
     dest: /tmp/rusthound-ce-Linux-gnu-x86_64.tar.gz

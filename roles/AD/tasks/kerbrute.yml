@@ -2,6 +2,7 @@
 # rate-limited api.github.com lookup (60 requests/hour per NAT).
 - name: kerbrute - download & install latest
   ansible.builtin.get_url:
+    timeout: 180
     url: "https://github.com/ropnop/kerbrute/releases/latest/download/kerbrute_linux_amd64"
     dest: "/usr/local/bin/kerbrute"
     mode: "0755"

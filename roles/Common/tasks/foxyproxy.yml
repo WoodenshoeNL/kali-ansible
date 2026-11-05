@@ -10,6 +10,7 @@
 
 - name: foxyproxy - Resolve latest FoxyProxy Standard XPI via AMO API
   ansible.builtin.uri:
+    timeout: 180
     url: https://addons.mozilla.org/api/v5/addons/addon/foxyproxy-standard/
     return_content: true
     headers:
@@ -22,6 +23,7 @@
 
 - name: foxyproxy - Download and install extension (Kali)
   get_url:
+    timeout: 180
     url: "{{ foxyproxy_amo.json.current_version.file.url }}"
     dest: /usr/lib/firefox-esr/distribution/extensions/foxyproxy@eric.h.jung.xpi
     mode: '0644'

@@ -26,6 +26,7 @@
 
 - name: Rubeus - Download Rubeus binary
   get_url:
+    timeout: 180
     url: "https://raw.githubusercontent.com/r3motecontrol/Ghostpack-CompiledBinaries/master/dotnet%20v4.8.1%20compiled%20binaries/Rubeus.exe"
     dest: "/stockpile/Rubeus/Rubeus.exe"
     mode: "0644"
@@ -48,12 +49,31 @@
     - stockpile
     - common
 
-- name: RunasCs – download and extract (Windows tool for stockpile)
+- name: RunasCs – download release ZIP
+  ansible.builtin.get_url:
+    timeout: 180
+    url: https://github.com/antonioCoco/RunasCs/releases/latest/download/RunasCs.zip
+    dest: /tmp/RunasCs.zip
+    mode: '0644'
+    creates: /stockpile/RunasCs/RunasCs.exe   # skip download once extracted
+  tags:
+    - stockpile
+    - common
+
+- name: RunasCs – extract (Windows tool for stockpile)
   ansible.builtin.unarchive:
-    src: https://github.com/antonioCoco/RunasCs/releases/latest/download/RunasCs.zip
+    src: /tmp/RunasCs.zip
     dest: /stockpile/RunasCs
     remote_src: yes
     creates: /stockpile/RunasCs/RunasCs.exe
+  tags:
+    - stockpile
+    - common
+
+- name: RunasCs – remove temporary ZIP
+  file:
+    path: /tmp/RunasCs.zip
+    state: absent
   tags:
     - stockpile
     - common
@@ -70,12 +90,31 @@
     - common
 
 
-- name: Mimikatz ‑ download & extract release
+- name: Mimikatz ‑ download release ZIP
+  ansible.builtin.get_url:
+    timeout: 180
+    url: https://github.com/gentilkiwi/mimikatz/releases/download/2.2.0-20220919/mimikatz_trunk.zip
+    dest: /tmp/mimikatz_trunk.zip
+    mode: '0644'
+    creates: /stockpile/mimikatz/x64/mimikatz.exe   # skip download once extracted
+  tags:
+    - stockpile
+    - common
+
+- name: Mimikatz ‑ extract release
   ansible.builtin.unarchive:
-    src: https://github.com/gentilkiwi/mimikatz/releases/download/2.2.0-20220919/mimikatz_trunk.zip
+    src: /tmp/mimikatz_trunk.zip
     dest: /stockpile/mimikatz
-    remote_src: yes          # fetch directly from the URL on the remote host
-    creates: /stockpile/mimikatz/mimikatz.exe  # skip if already extracted
+    remote_src: yes
+    creates: /stockpile/mimikatz/x64/mimikatz.exe   # zip extracts into Win32/ and x64/
+  tags:
+    - stockpile
+    - common
+
+- name: Mimikatz ‑ remove temporary ZIP
+  file:
+    path: /tmp/mimikatz_trunk.zip
+    state: absent
   tags:
     - stockpile
     - common
@@ -97,6 +136,7 @@
 
 - name: Sysinternals Suite – download ZIP
   get_url:
+    timeout: 180
     url: https://download.sysinternals.com/files/SysinternalsSuite.zip
     dest: /tmp/SysinternalsSuite.zip             # temporary location
     mode: '0644'
@@ -252,6 +292,7 @@
 
 - name: LinPEAS – download LinPEAS
   get_url:
+    timeout: 180
     url: https://github.com/peass-ng/PEASS-ng/releases/latest/download/linpeas.sh
     dest: /stockpile/LinPEAS/linpeas.sh
     mode: '0644'
@@ -273,6 +314,7 @@
 
 - name: WinPEAS – download WinPEAS - winPEASx64.exe
   get_url:
+    timeout: 180
     url: https://github.com/peass-ng/PEASS-ng/releases/latest/download/winPEASx64.exe
     dest: /stockpile/WinPEAS/winPEASx64.exe
     mode: '0644'
@@ -283,6 +325,7 @@
 
 - name: WinPEAS – download WinPEAS - winPEASx86.exe
   get_url:
+    timeout: 180
     url: https://github.com/peass-ng/PEASS-ng/releases/latest/download/winPEASx86.exe
     dest: /stockpile/WinPEAS/winPEASx86.exe
     mode: '0644'
@@ -293,6 +336,7 @@
 
 - name: WinPEAS – download WinPEAS - winPEAS.bat
   get_url:
+    timeout: 180
     url: https://github.com/peass-ng/PEASS-ng/releases/latest/download/winPEAS.bat
     dest: /stockpile/WinPEAS/winPEAS.bat
     mode: '0644'
@@ -303,6 +347,7 @@
 
 - name: WinPEAS – download WinPEAS - winPEAS.ps1
   get_url:
+    timeout: 180
     url: https://github.com/peass-ng/PEASS-ng/raw/refs/heads/master/winPEAS/winPEASps1/winPEAS.ps1
     dest: /stockpile/WinPEAS/winPEAS.ps1
     mode: '0644'

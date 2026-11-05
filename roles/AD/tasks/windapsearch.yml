@@ -11,6 +11,7 @@
 
 - name: windapsearch - Download latest Windapsearch binary
   get_url:
+    timeout: 180
     url: "https://github.com/ropnop/go-windapsearch/releases/latest/download/windapsearch-linux-amd64"
     dest: "/opt/windapsearch/windapsearch"
     mode: "0755"

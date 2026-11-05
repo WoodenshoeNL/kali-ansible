@@ -16,6 +16,7 @@
 
 - name: Rust - Download rustup-init.sh
   get_url:
+    timeout: 180
     url: https://sh.rustup.rs
     dest: /tmp/rustup-init.sh
     mode: '0755'

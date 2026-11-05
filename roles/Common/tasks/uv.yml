@@ -16,6 +16,7 @@
 
 - name: uv - Download standalone installer
   ansible.builtin.get_url:
+    timeout: 180
     url: https://astral.sh/uv/install.sh
     dest: /tmp/uv-install.sh
     mode: '0755'

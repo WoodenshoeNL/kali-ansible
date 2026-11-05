@@ -32,6 +32,7 @@
 
 - name: azurehound - Download release zip (checksum verified)
   get_url:
+    timeout: 180
     url: "https://github.com/SpecterOps/AzureHound/releases/download/{{ azurehound_tag.stdout }}/AzureHound_{{ azurehound_tag.stdout }}_linux_amd64.zip"
     checksum: "sha256:https://github.com/SpecterOps/AzureHound/releases/download/{{ azurehound_tag.stdout }}/AzureHound_{{ azurehound_tag.stdout }}_linux_amd64.zip.sha256"
     dest: /tmp/azurehound.zip

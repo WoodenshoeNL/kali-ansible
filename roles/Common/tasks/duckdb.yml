@@ -4,12 +4,32 @@
 # download redirect is used instead of api.github.com, whose unauthenticated
 # 60 requests/hour limit is shared by everyone behind the same NAT.
 
-- name: DuckDB - Download and extract CLI (latest release)
+- name: DuckDB - Download CLI archive (latest release)
+  ansible.builtin.get_url:
+    timeout: 180
+    url: "https://github.com/duckdb/duckdb/releases/latest/download/duckdb-cli-linux-amd64.tar.gz"
+    dest: /tmp/duckdb-cli-linux-amd64.tar.gz
+    mode: '0644'
+  register: duckdb_download
+  tags:
+    - duckdb
+    - common
+
+- name: DuckDB - Extract CLI
   ansible.builtin.unarchive:
-    src: "https://github.com/duckdb/duckdb/releases/latest/download/duckdb-cli-linux-amd64.tar.gz"
+    src: /tmp/duckdb-cli-linux-amd64.tar.gz
     dest: /usr/local/bin
     remote_src: yes
     mode: '0755'
+  when: duckdb_download is changed
+  tags:
+    - duckdb
+    - common
+
+- name: DuckDB - Remove temporary archive
+  file:
+    path: /tmp/duckdb-cli-linux-amd64.tar.gz
+    state: absent
   tags:
     - duckdb
     - common

@@ -40,6 +40,7 @@
 
 - name: Download Maltego CE for Ubuntu (latest)
   ansible.builtin.get_url:
+    timeout: 180
     url: "{{ maltego_deb_url }}"
     dest: "/tmp/maltego.deb"
     mode: '0644'

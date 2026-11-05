@@ -15,6 +15,7 @@
 
 - name: sharpsccm - download latest release executable
   ansible.builtin.get_url:
+    timeout: 180
     url: https://github.com/Mayyhem/SharpSCCM/releases/latest/download/SharpSCCM.exe
     dest: "{{ login_home }}/SharpSCCM/SharpSCCM.exe"
     mode: "0644"

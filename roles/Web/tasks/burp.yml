@@ -3,6 +3,7 @@
 # fetched by URL. To go newer, download manually and bump this pin.
 - name: burpsuite - Download installer
   get_url:
+    timeout: 180
     url: https://portswigger-cdn.net/burp/releases/download?product=community&version=2026.1&type=Linux
     dest: /tmp/burpsuite_installer.sh
     mode: '0755'

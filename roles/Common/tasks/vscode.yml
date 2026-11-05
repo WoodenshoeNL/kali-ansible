@@ -25,6 +25,7 @@
 
 - name: vscode – fetch Microsoft GPG key (ASCII)
   ansible.builtin.get_url:
+    timeout: 180
     url: https://packages.microsoft.com/keys/microsoft.asc
     dest: /tmp/microsoft.asc
     mode: '0644'
