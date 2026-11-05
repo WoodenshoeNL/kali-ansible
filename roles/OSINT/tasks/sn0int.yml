@@ -90,8 +90,9 @@
   apt:
     name: sn0int
     state: latest
-    update_cache: yes
-    cache_valid_time: 3600
+    update_cache: yes         # no cache_valid_time: the repo may have been
+                              # added earlier in this same run and a "fresh"
+                              # cache would skip its index entirely
   tags:
     - sn0int
     - OSINT
