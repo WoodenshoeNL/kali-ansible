@@ -49,13 +49,21 @@
     - stockpile
     - common
 
+- name: RunasCs – check existing install
+  ansible.builtin.stat:
+    path: /stockpile/RunasCs/RunasCs.exe
+  register: runascs_marker
+  tags:
+    - stockpile
+    - common
+
 - name: RunasCs – download release ZIP
   ansible.builtin.get_url:
     timeout: 180
     url: https://github.com/antonioCoco/RunasCs/releases/latest/download/RunasCs.zip
     dest: /tmp/RunasCs.zip
     mode: '0644'
-    creates: /stockpile/RunasCs/RunasCs.exe   # skip download once extracted
+  when: not runascs_marker.stat.exists
   tags:
     - stockpile
     - common
@@ -66,6 +74,7 @@
     dest: /stockpile/RunasCs
     remote_src: yes
     creates: /stockpile/RunasCs/RunasCs.exe
+  when: not runascs_marker.stat.exists
   tags:
     - stockpile
     - common
@@ -90,13 +99,21 @@
     - common
 
 
+- name: Mimikatz ‑ check existing install
+  ansible.builtin.stat:
+    path: /stockpile/mimikatz/x64/mimikatz.exe
+  register: mimikatz_marker
+  tags:
+    - stockpile
+    - common
+
 - name: Mimikatz ‑ download release ZIP
   ansible.builtin.get_url:
     timeout: 180
     url: https://github.com/gentilkiwi/mimikatz/releases/download/2.2.0-20220919/mimikatz_trunk.zip
     dest: /tmp/mimikatz_trunk.zip
     mode: '0644'
-    creates: /stockpile/mimikatz/x64/mimikatz.exe   # skip download once extracted
+  when: not mimikatz_marker.stat.exists
   tags:
     - stockpile
     - common
@@ -107,6 +124,7 @@
     dest: /stockpile/mimikatz
     remote_src: yes
     creates: /stockpile/mimikatz/x64/mimikatz.exe   # zip extracts into Win32/ and x64/
+  when: not mimikatz_marker.stat.exists
   tags:
     - stockpile
     - common
