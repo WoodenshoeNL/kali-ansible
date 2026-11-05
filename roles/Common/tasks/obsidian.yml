@@ -46,6 +46,10 @@
     url: "https://github.com/obsidianmd/obsidian-releases/releases/download/v{{ obsidian_version }}/obsidian_{{ obsidian_version }}_amd64.deb"
     dest: "/tmp/obsidian_{{ obsidian_version }}_amd64.deb"
     mode: '0644'
+  register: obsidian_download_deb_package
+  until: obsidian_download_deb_package is succeeded
+  retries: 3
+  delay: 15
   when: vmware_env == "ubuntu"
   tags:
     - obsidian

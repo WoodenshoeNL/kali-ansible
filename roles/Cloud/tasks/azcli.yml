@@ -57,6 +57,9 @@
     dest: /tmp/microsoft.asc
     mode: '0644'
     force: yes
+  until: _microsoft_key_download is succeeded
+  retries: 3
+  delay: 15
   register: _microsoft_key_download
   tags:
     - azcli

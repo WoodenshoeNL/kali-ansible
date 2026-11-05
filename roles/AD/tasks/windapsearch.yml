@@ -16,6 +16,9 @@
     dest: "/opt/windapsearch/windapsearch"
     mode: "0755"
     force: true       # always refresh to latest
+  until: windap_dl is succeeded
+  retries: 3
+  delay: 15
   register: windap_dl
   tags:
     - windapsearch

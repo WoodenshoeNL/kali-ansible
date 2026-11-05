@@ -16,6 +16,10 @@
     url: https://github.com/epi052/feroxbuster/releases/latest/download/x86_64-linux-feroxbuster.zip
     dest: /tmp/feroxbuster.zip
     timeout: 120
+  register: feroxbuster_download_binary
+  until: feroxbuster_download_binary is succeeded
+  retries: 3
+  delay: 15
   when: vmware_env == "ubuntu"
   tags:
     - feroxbuster

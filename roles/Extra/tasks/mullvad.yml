@@ -16,6 +16,10 @@
     url: https://repository.mullvad.net/deb/mullvad-keyring.asc
     dest: /tmp/mullvad-keyring.asc
     mode: '0644'
+  register: mullvad_download_mullvad_gpg_key
+  until: mullvad_download_mullvad_gpg_key is succeeded
+  retries: 3
+  delay: 15
   tags:
     - mullvad
     - vpn

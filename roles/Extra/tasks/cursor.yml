@@ -38,6 +38,9 @@
     mode: '0644'
     headers:
       User-Agent: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36"
+  until: cursor_download is succeeded
+  retries: 3
+  delay: 15
   register: cursor_download
   when: vmware_env != "esx"
   tags:

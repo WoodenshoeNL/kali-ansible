@@ -14,6 +14,10 @@
     dest: /tmp/rusthound-ce-Linux-gnu-x86_64.tar.gz
     mode: "0644"
     force: yes
+  register: rusthound_ce_download_latest_linux_x86_6
+  until: rusthound_ce_download_latest_linux_x86_6 is succeeded
+  retries: 3
+  delay: 15
   tags:
     - rusthound-ce
     - AD

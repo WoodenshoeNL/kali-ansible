@@ -36,6 +36,10 @@
     url: "https://github.com/SpecterOps/AzureHound/releases/download/{{ azurehound_tag.stdout }}/AzureHound_{{ azurehound_tag.stdout }}_linux_amd64.zip"
     checksum: "sha256:https://github.com/SpecterOps/AzureHound/releases/download/{{ azurehound_tag.stdout }}/AzureHound_{{ azurehound_tag.stdout }}_linux_amd64.zip.sha256"
     dest: /tmp/azurehound.zip
+  register: azurehound_download_release_zip_checksum
+  until: azurehound_download_release_zip_checksum is succeeded
+  retries: 3
+  delay: 15
   when: vmware_env == "ubuntu"
   tags:
     - azurehound

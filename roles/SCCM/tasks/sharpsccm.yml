@@ -20,6 +20,10 @@
     dest: "{{ login_home }}/SharpSCCM/SharpSCCM.exe"
     mode: "0644"
     force: yes
+  register: sharpsccm_download_latest_release_execut
+  until: sharpsccm_download_latest_release_execut is succeeded
+  retries: 3
+  delay: 15
   become: yes
   become_user: "{{ login_user }}"
   tags:

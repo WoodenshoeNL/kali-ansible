@@ -20,6 +20,10 @@
     url: https://astral.sh/uv/install.sh
     dest: /tmp/uv-install.sh
     mode: '0755'
+  register: uv_download_standalone_installer
+  until: uv_download_standalone_installer is succeeded
+  retries: 3
+  delay: 15
   tags:
     - uv
     - common

@@ -39,6 +39,10 @@
     dest: "/tmp/{{ ghidra_dir }}.zip"
     checksum: "sha256:{{ ghidra_sha256 }}"
     mode: "0644"
+  register: ghidra_download_ghidra_version_release_z
+  until: ghidra_download_ghidra_version_release_z is succeeded
+  retries: 3
+  delay: 15
   when: not ghidra_installed.stat.exists
   tags:
     - ghidra

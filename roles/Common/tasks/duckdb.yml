@@ -10,6 +10,9 @@
     url: "https://github.com/duckdb/duckdb/releases/latest/download/duckdb-cli-linux-amd64.tar.gz"
     dest: /tmp/duckdb-cli-linux-amd64.tar.gz
     mode: '0644'
+  until: duckdb_download is succeeded
+  retries: 3
+  delay: 15
   register: duckdb_download
   tags:
     - duckdb

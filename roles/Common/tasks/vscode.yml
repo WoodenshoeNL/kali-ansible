@@ -30,6 +30,10 @@
     dest: /tmp/microsoft.asc
     mode: '0644'
     force: yes
+  register: vscode_fetch_microsoft_gpg_key_ascii
+  until: vscode_fetch_microsoft_gpg_key_ascii is succeeded
+  retries: 3
+  delay: 15
   when: vmware_env in ["workstation", "laptop", "ubuntu"]
   tags:
     - vscode

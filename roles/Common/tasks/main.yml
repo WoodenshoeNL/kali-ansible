@@ -40,6 +40,10 @@
     dest: /tmp/microsoft-common.asc
     mode: '0644'
     force: yes
+  register: common_download_microsoft_gpg_key
+  until: common_download_microsoft_gpg_key is succeeded
+  retries: 3
+  delay: 15
   when: ansible_facts['os_family'] == 'Debian'
   tags:
     - common

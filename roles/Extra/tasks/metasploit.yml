@@ -30,6 +30,10 @@
     dest: /tmp/msfinstall
     mode: '0755'
     force: yes
+  register: metasploit_download_official_installer_s
+  until: metasploit_download_official_installer_s is succeeded
+  retries: 3
+  delay: 15
   when:
     - vmware_env == "ubuntu"
     - not metasploit_installed.stat.exists

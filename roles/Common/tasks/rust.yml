@@ -20,6 +20,10 @@
     url: https://sh.rustup.rs
     dest: /tmp/rustup-init.sh
     mode: '0755'
+  register: rust_download_rustup_init_sh
+  until: rust_download_rustup_init_sh is succeeded
+  retries: 3
+  delay: 15
   when: cargo_exists.rc != 0
   become: true
   become_user: "{{ login_user }}"

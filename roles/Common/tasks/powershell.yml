@@ -74,6 +74,10 @@
     url: "https://packages.microsoft.com/config/{{ ansible_facts['distribution'] | lower }}/{{ ansible_facts['distribution_version'] }}/packages-microsoft-prod.deb"
     dest: /tmp/packages-microsoft-prod.deb
     mode: '0644'
+  register: powershell_download_microsoft_config_pac
+  until: powershell_download_microsoft_config_pac is succeeded
+  retries: 3
+  delay: 15
   when: (ansible_facts['os_family'] == 'Debian' and ansible_facts['distribution'] != 'Kali')
   tags:
     - powershell
@@ -87,6 +91,10 @@
     dest: /tmp/microsoft-powershell.asc
     mode: '0644'
     force: yes
+  register: powershell_download_legacy_microsoft_sig
+  until: powershell_download_legacy_microsoft_sig is succeeded
+  retries: 3
+  delay: 15
   when: (ansible_facts['os_family'] == 'Debian' and ansible_facts['distribution'] != 'Kali')
   tags:
     - powershell

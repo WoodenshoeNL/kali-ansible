@@ -5,6 +5,10 @@
     url: https://apt.releases.hashicorp.com/gpg
     dest: /usr/share/keyrings/hashicorp-archive-keyring.asc
     mode: '0644'
+  register: terraform_add_hashicorp_gpg_key
+  until: terraform_add_hashicorp_gpg_key is succeeded
+  retries: 3
+  delay: 15
   tags:
     - terraform
     - extra

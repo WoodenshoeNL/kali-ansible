@@ -9,6 +9,10 @@
     owner: root
     group: root
     force: true       # always refresh to latest
+  register: kerbrute_download_install_latest
+  until: kerbrute_download_install_latest is succeeded
+  retries: 3
+  delay: 15
   tags:
     - kerbrute
     - AD

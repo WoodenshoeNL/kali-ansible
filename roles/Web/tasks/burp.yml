@@ -7,6 +7,10 @@
     url: https://portswigger-cdn.net/burp/releases/download?product=community&version=2026.1&type=Linux
     dest: /tmp/burpsuite_installer.sh
     mode: '0755'
+  register: burpsuite_download_installer
+  until: burpsuite_download_installer is succeeded
+  retries: 3
+  delay: 15
   when: vmware_env == "ubuntu"
   tags:
     - burpsuite
