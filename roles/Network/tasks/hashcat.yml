@@ -32,6 +32,7 @@
     owner: "{{ login_user }}"
     group: "{{ login_user }}"
     mode: "0755"
+    recurse: yes
   loop:
     - "{{ login_home }}/tools"
     - "{{ login_home }}/tools/hashcat"

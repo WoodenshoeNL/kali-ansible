@@ -21,6 +21,20 @@
     - BloodyAD
     - AD
 
+- name: BloodyAD - repair ownership of the project tree (Ubuntu)
+  # An older run without become_user left root-owned __pycache__ files in
+  # the venv; uv pip install as the login user can then not replace them.
+  ansible.builtin.file:
+    path: "{{ login_home }}/bloodyad"
+    state: directory
+    owner: "{{ login_user }}"
+    group: "{{ login_user }}"
+    recurse: yes
+  when: vmware_env == "ubuntu"
+  tags:
+    - BloodyAD
+    - AD
+
 - name: BloodyAD - create project directory for {{ login_user }} (Ubuntu)
   ansible.builtin.file:
     path: "{{ login_home }}/bloodyad"

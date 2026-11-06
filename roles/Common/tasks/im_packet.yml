@@ -10,6 +10,19 @@
     - impacket
     - common
 
+- name: impacket - repair ownership of the project tree
+  # An older run without become_user left root-owned __pycache__ files in
+  # the venv; uv pip install as the login user can then not replace them.
+  ansible.builtin.file:
+    path: "{{ login_home }}/impacket"
+    state: directory
+    owner: "{{ login_user }}"
+    group: "{{ login_user }}"
+    recurse: yes
+  tags:
+    - impacket
+    - common
+
 - name: impacket - create Python virtualenv with uv
   ansible.builtin.command:
     argv:
