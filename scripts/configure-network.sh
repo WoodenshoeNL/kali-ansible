@@ -44,12 +44,16 @@ if [ -f /etc/netplan/50-cloud-init.yaml ]; then
   echo "    moved 50-cloud-init.yaml aside (netplan merges it otherwise)"
 fi
 for f in /etc/netplan/*.yaml; do
-  [ "$f" = "/etc/netplan/01-network-manager-all.yaml" ] || continue
   [ -e "$f" ] || continue
+  [ "$f" = "/etc/netplan/01-network-manager-all.yaml" ] && continue
   mv "$f" "$f.disabled"
   echo "    moved $(basename "$f") aside"
 done
 
+# No ipv6-method key here: it needs netplan >= 0.105 (older Ubuntu rejects the
+# file). dhcp6:false with no ipv6 addresses makes netplan generate
+# ipv6.method=ignore in the NM profile anyway, and the sysctl below keeps
+# IPv6 off regardless.
 cat > /etc/netplan/01-network-manager-all.yaml <<EOF
 # Managed by configure-network.sh — NetworkManager + DHCP, no IPv6 (see header).
 network:
@@ -59,7 +63,6 @@ network:
     ${IFACE}:
       dhcp4: true
       dhcp6: false
-      ipv6-method: ignore
 EOF
 chmod 600 /etc/netplan/01-network-manager-all.yaml
 
