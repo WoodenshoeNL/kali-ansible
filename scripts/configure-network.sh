@@ -18,7 +18,10 @@ if [ "$(id -u)" -ne 0 ]; then echo "Run as root: sudo $0" >&2; exit 1; fi
 
 PROXY_HOST="ekstern-proxy.mnemonic.no"
 PROXY_URL="http://${PROXY_HOST}:8080"
-NO_PROXY_LIST=".mnemonic.no,mnemonic.no,localhost,127.0.0.1,::1,host.docker.internal,10.255.255.254"
+# 10.0.0.0/8 + .htb: in-scope lab/HTB traffic must bypass the proxy
+# (curl>=7.83 honors the CIDR; Go tools only honor the .htb suffix, use
+# RedDagger tools/no-proxy for IP-based scans with Go scanners).
+NO_PROXY_LIST=".mnemonic.no,mnemonic.no,localhost,127.0.0.1,::1,host.docker.internal,10.255.255.254,10.0.0.0/8,.htb"
 
 # ---------------------------------------------------------------------------
 # 0. Pick the primary interface: the one carrying the default route, else the
